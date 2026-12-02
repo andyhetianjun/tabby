@@ -22,7 +22,7 @@ Example (in `packages/core/test/receipt.test.ts`): pasta $18.00 (Alex), salad $1
 
 ## How to try it
 
-In the [live demo](https://andyhetianjun.github.io/tabby/), or in code:
+In the [live demo](https://tabby.andyhe.ca/), or in code:
 
 ```ts
 import { splitReceipt } from "@tabby/core";

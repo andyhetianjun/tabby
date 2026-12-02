@@ -30,7 +30,6 @@ jobs:
         env:
           CI: "1"
           EXPO_PUBLIC_DEMO_ONLY: "1"
-          EXPO_BASE_URL: /tabby
       - name: Make unknown paths open the app too
         run: cp dist/index.html dist/404.html
         working-directory: apps/mobile

@@ -2,7 +2,7 @@
 
 ![Tabby running in demo mode](img/demo.png)
 
-**Try it:** https://andyhetianjun.github.io/tabby/
+**Try it:** https://tabby.andyhe.ca/
 
 Tabby normally needs its server. Demo mode runs the whole app without one: the groups, expenses, balances and settle-up all happen on your own device, and the data is saved in the browser's (or phone's) local storage. It starts with a made-up group, "Lake weekend (sample data)", with four people marked "(demo)" and one expense of each split type, so you can tap through straight away.
 
@@ -40,10 +40,10 @@ The public site is built by `.github/workflows/pages.yml`:
 
 ```bash
 cd apps/mobile
-EXPO_PUBLIC_DEMO_ONLY=1 EXPO_BASE_URL=/tabby npx expo export --platform web --output-dir dist
+EXPO_PUBLIC_DEMO_ONLY=1 npx expo export --platform web --output-dir dist
 ```
 
-`EXPO_BASE_URL` matters because the site is served from `/tabby/`, not from the top of the domain.
+The site is served from the top of its own address, tabby.andyhe.ca. If you serve it from a sub-folder instead, add `EXPO_BASE_URL=/folder-name` to that command.
 
 ## What I checked
 

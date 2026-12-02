@@ -1,7 +1,7 @@
 const base = require("./app.json");
 
-// EXPO_BASE_URL is set only for the GitHub Pages build (for example "/tabby"), because the site
-// is served from a sub-folder. Left unset, the web build is served from the root as usual.
+// EXPO_BASE_URL is only needed when the web build is served from a sub-folder (for example
+// "/tabby"). The demo lives at the top of tabby.andyhe.ca, so it is left unset there.
 module.exports = () => ({
   ...base.expo,
   experiments: {
