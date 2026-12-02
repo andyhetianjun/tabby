@@ -3,6 +3,9 @@ import { StatusBar } from "expo-status-bar";
 import { PhoneFrame } from "../src/components/PhoneFrame";
 import { DEMO_ONLY, SessionProvider } from "../src/session";
 import { colors } from "../src/theme";
+import { installWebStyles } from "../src/webStyles";
+
+installWebStyles();
 
 export default function RootLayout() {
   return (
