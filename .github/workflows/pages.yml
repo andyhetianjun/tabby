@@ -7,8 +7,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -30,19 +28,8 @@ jobs:
         env:
           CI: "1"
           EXPO_PUBLIC_DEMO_ONLY: "1"
-      - name: Make unknown paths open the app too
-        run: cp dist/index.html dist/404.html
-        working-directory: apps/mobile
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: apps/mobile/dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Publish to Cloudflare Pages (tabby.andyhe.ca)
+        run: npx --yes wrangler@4 pages deploy apps/mobile/dist --project-name andyhe-tabby --branch main --commit-dirty=true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

@@ -105,7 +105,7 @@ What I last ran on my machine:
 
 The property tests generate 100 random cases per property. They check that shares always add up to the total and stay within one cent of the exact share, that equal splits differ by at most one cent, that group balances sum to zero, and that applying the settle-up payments brings every balance to zero using at most n-1 payments. `TEST_DATABASE_URL` empties the database it points at, so use a throwaway one.
 
-CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests and the web export, and runs the API tests again against a Postgres service. `.github/workflows/pages.yml` builds the demo site and publishes it on GitHub Pages.
+CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests and the web export, and runs the API tests again against a Postgres service. `.github/workflows/pages.yml` builds the demo site and publishes it to Cloudflare Pages at tabby.andyhe.ca.
 
 Untested: I have not run the app on a physical phone or a simulator. What I verified is the web export, the tests, the server over HTTP, and the demo site in headless Chrome (see [demo mode](docs/demo-mode.md)).
 
